@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    background-image: url("pictures/wall.png");
+    background-size: cover;
+    background-position: center;
+}
+
+#titleScreen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#title {
+    width: 500px;
+    max-width: 85vw;
+    height: auto;
+    image-rendering: pixelated;
+    cursor: pointer;
+    animation: shake 3s infinite;
+    transition: scale 0.2s ease;
+}
+
+#title:hover {
+    scale: 1.15;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-1deg);
+    }
+
+    75% {
+        transform: rotate(1deg);
+    }
+}
+
+#gameScreen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+#lives {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.heart {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#levelLabel {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 20;
+}
+
+#lava {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 90vh;
+    background-image: url("pictures/lava.png");
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    animation: flow 5s linear infinite;
+    z-index: 2;
+    image-rendering: pixelated;
+}
+
+@keyframes flow {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -180px;
+    }
+}
+
+.platform {
+    position: absolute;
+    width: 279px;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    z-index: 4;
+    transform-origin: center center;
+}
+
+#pillow1 {
+    left: 15%;
+    bottom: calc(10.8vh - 42px);
+    transform: rotate(-8deg);
+}
+
+#pillow2 {
+    left: 38%;
+    bottom: calc(10.8vh - 44px);
+    transform: rotate(6deg);
+}
+
+#pillow3 {
+    left: 61%;
+    bottom: calc(10.8vh - 46px);
+    transform: rotate(-5deg);
+}
+
+#pillow4 {
+    display: none;
+}
+
+#art {
+    width: 130px;
+    left: 43%;
+    bottom: 40%;
+    transform: rotate(0deg);
+}
+
+#sofa {
+    position: absolute;
+    width: 32vw;
+    max-width: 480px;
+    height: auto;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    image-rendering: pixelated;
+}
+
+#player {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    z-index: 7;
+    will-change: left, top;
+}
+
+#projectiles, #spikes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.brick {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    will-change: left, top;
+}
+
+.spike {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transform: rotate(180deg);
+    transform-origin: center;
+    will-change: left, top;
+}
+
+#levelMessage {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    z-index: 25;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+#gameOver, #gameComplete {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    z-index: 30;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+}
+
+#gameOver button, #gameComplete button {
+    padding: 14px 28px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#gameScreen.level-two .pillow {
+    width: 205px;
+}
+
+#gameScreen.level-two #pillow1 {
+    display: block;
+    left: 5%;
+    bottom: 24.3vh;
+    transform: rotate(-8deg);
+}
+
+#gameScreen.level-two #pillow2 {
+    display: block;
+    left: 29%;
+    bottom: 24.3vh;
+    transform: rotate(5deg);
+}
+
+#gameScreen.level-two #pillow3 {
+    display: block;
+    left: 54%;
+    bottom: 24.3vh;
+    transform: rotate(-5deg);
+}
+
+#gameScreen.level-two #pillow4 {
+    display: none;
+}
+
+#gameScreen.level-two #art {
+    width: 155px;
+    left: 43%;
+    bottom: 34vh;
+    z-index: 6;
+}

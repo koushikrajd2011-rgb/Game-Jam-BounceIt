@@ -1,12 +1,56 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bouncy Ball</title>
+    <title>Floor is Lava</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <script type="module" src="/src/main.js"></script>
+    <audio hidden autoplay loop>
+        <source src="audio.mp3">
+    </audio>
+   <div class="bg">
+        <div id="titleScreen">
+            <img src="pictures/titlelogo.png" id="title" alt="Floor is Lava">
+        </div>
+
+        <div id="gameScreen">
+            <div id="lives">
+                <img src="pictures/heart.png" class="heart" alt="Life">
+                <img src="pictures/heart.png" class="heart" alt="Life">
+                <img src="pictures/heart.png" class="heart" alt="Life">
+            </div>
+
+            <div id="levelLabel">LEVEL 1</div>
+
+            <img src="pictures/pillowgreen.png" id="pillow1" class="platform pillow" alt="">
+            <img src="pictures/pillowgrey.png" id="pillow2" class="platform pillow" alt="">
+            <img src="pictures/pillowred.png" id="pillow3" class="platform pillow" alt="">
+            <img src="pictures/pillowgreen.png" id="pillow4" class="platform pillow" alt="">
+
+            <img src="pictures/art1.png" id="art" class="platform" alt="">
+            <img src="pictures/sofa end.png" id="sofa" alt="">
+            <img src="pictures/bouncy apple.png" id="player" alt="Player">
+
+            <div id="lava"></div>
+            <div id="projectiles"></div>
+            <div id="spikes"></div>
+
+            <div id="levelMessage">
+                <h1>Reached Level 2!</h1>
+            </div>
+
+            <div id="gameOver">
+                <h1>Game Over</h1>
+                <button onclick="location.reload()">Try again</button>
+            </div>
+
+            <div id="gameComplete">
+                <h1>You finished the game!</h1>
+                <button onclick="location.reload()">Play again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
